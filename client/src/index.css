@@ -43,39 +43,40 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  /* Institutional Authority Design - Navy and White with Red Accents */
+  --primary: oklch(0.15 0.08 260); /* Deep Navy */
+  --primary-foreground: oklch(1 0 0); /* White */
+  --sidebar-primary: oklch(0.15 0.08 260);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --chart-1: oklch(0.6 0.2 0); /* Red for warnings */
+  --chart-2: oklch(0.45 0.15 260); /* Navy */
+  --chart-3: oklch(0.3 0.1 260); /* Dark Navy */
+  --chart-4: oklch(0.2 0.08 260); /* Darker Navy */
+  --chart-5: oklch(0.1 0.05 260); /* Very Dark Navy */
+  --radius: 0.5rem;
+  --background: oklch(1 0 0); /* White background */
+  --foreground: oklch(0.15 0.08 260); /* Deep Navy text */
+  --card: oklch(0.98 0.002 260); /* Off-white cards */
+  --card-foreground: oklch(0.15 0.08 260); /* Navy text on cards */
+  --popover: oklch(1 0 0); /* White popover */
+  --popover-foreground: oklch(0.15 0.08 260); /* Navy text */
+  --secondary: oklch(0.92 0.01 260); /* Light gray */
+  --secondary-foreground: oklch(0.15 0.08 260); /* Navy */
+  --muted: oklch(0.88 0.008 260); /* Muted gray */
+  --muted-foreground: oklch(0.45 0.08 260); /* Medium gray */
+  --accent: oklch(0.6 0.2 0); /* Bright red for alerts */
+  --accent-foreground: oklch(1 0 0); /* White on red */
+  --destructive: oklch(0.6 0.2 0); /* Red */
+  --destructive-foreground: oklch(1 0 0); /* White */
+  --border: oklch(0.92 0.01 260); /* Light gray border */
+  --input: oklch(0.96 0.005 260); /* Very light gray input */
+  --ring: oklch(0.6 0.2 0); /* Red focus ring */
+  --sidebar: oklch(0.15 0.08 260); /* Navy sidebar */
+  --sidebar-foreground: oklch(1 0 0); /* White text */
+  --sidebar-accent: oklch(0.6 0.2 0); /* Red accent */
+  --sidebar-accent-foreground: oklch(1 0 0); /* White */
+  --sidebar-border: oklch(0.25 0.08 260); /* Darker navy border */
+  --sidebar-ring: oklch(0.6 0.2 0); /* Red ring */
 }
 
 .dark {
@@ -118,7 +119,19 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold;
+  }
+  h1 {
+    @apply text-4xl;
+  }
+  h2 {
+    @apply text-3xl;
+  }
+  h3 {
+    @apply text-2xl;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
