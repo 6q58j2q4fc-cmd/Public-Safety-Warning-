@@ -13,6 +13,31 @@ import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
   useEffect(() => {
+    // Add breadcrumb schema for improved navigation clarity in search results
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://revazshmertz.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Public Safety Warning",
+          "item": "https://revazshmertz.com/"
+        }
+      ]
+    };
+
+    const breadcrumbScript = document.createElement("script");
+    breadcrumbScript.type = "application/ld+json";
+    breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema);
+    document.head.appendChild(breadcrumbScript);
+
     // Add structured data for NewsArticle schema to enhance SEO
     const newsArticleSchema = {
       "@context": "https://schema.org",
@@ -38,6 +63,9 @@ export default function Home() {
     document.head.appendChild(script);
 
     return () => {
+      if (document.head.contains(breadcrumbScript)) {
+        document.head.removeChild(breadcrumbScript);
+      }
       if (document.head.contains(script)) {
         document.head.removeChild(script);
       }
