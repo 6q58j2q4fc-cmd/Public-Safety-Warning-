@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { AlertTriangle, FileText, AlertCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -7,9 +8,42 @@ import { Badge } from "@/components/ui/badge";
  * Design Philosophy: Formal, structured layout with navy and white color scheme
  * Typography: Serif headings (Merriweather) for authority, sans-serif body (Inter) for readability
  * Key Elements: Red accent badges, structured information cards, clear visual hierarchy
+ * SEO Enhancement: Structured data (JSON-LD) for NewsArticle schema
  */
 
 export default function Home() {
+  useEffect(() => {
+    // Add structured data for NewsArticle schema to enhance SEO
+    const newsArticleSchema = {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Revaz Shmertz Public Safety Warning - Criminal Alert",
+      "description": "Public safety warning about Revaz Shmertz, Israeli citizen released from Russian prison for large-scale fraud and connection to witness death.",
+      "datePublished": "2025-01-16T00:00:00Z",
+      "dateModified": "2025-01-16T00:00:00Z",
+      "author": {
+        "@type": "Organization",
+        "name": "Public Safety Alert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Public Safety Alert"
+      },
+      "articleBody": "Criminal case documentation and public safety warning regarding Revaz Shmertz, Israeli citizen convicted of large-scale fraud and embezzlement."
+    };
+
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(newsArticleSchema);
+    document.head.appendChild(script);
+
+    return () => {
+      if (document.head.contains(script)) {
+        document.head.removeChild(script);
+      }
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-foreground">
       {/* Critical Alert Banner */}
