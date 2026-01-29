@@ -43,40 +43,40 @@
 }
 
 :root {
-  /* Institutional Authority Design - Navy and White with Red Accents */
-  --primary: oklch(0.15 0.08 260); /* Deep Navy */
-  --primary-foreground: oklch(1 0 0); /* White */
-  --sidebar-primary: oklch(0.15 0.08 260);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --chart-1: oklch(0.6 0.2 0); /* Red for warnings */
-  --chart-2: oklch(0.45 0.15 260); /* Navy */
-  --chart-3: oklch(0.3 0.1 260); /* Dark Navy */
-  --chart-4: oklch(0.2 0.08 260); /* Darker Navy */
-  --chart-5: oklch(0.1 0.05 260); /* Very Dark Navy */
-  --radius: 0.5rem;
-  --background: oklch(1 0 0); /* White background */
-  --foreground: oklch(0.15 0.08 260); /* Deep Navy text */
-  --card: oklch(0.98 0.002 260); /* Off-white cards */
-  --card-foreground: oklch(0.15 0.08 260); /* Navy text on cards */
-  --popover: oklch(1 0 0); /* White popover */
-  --popover-foreground: oklch(0.15 0.08 260); /* Navy text */
-  --secondary: oklch(0.92 0.01 260); /* Light gray */
-  --secondary-foreground: oklch(0.15 0.08 260); /* Navy */
-  --muted: oklch(0.88 0.008 260); /* Muted gray */
-  --muted-foreground: oklch(0.45 0.08 260); /* Medium gray */
-  --accent: oklch(0.6 0.2 0); /* Bright red for alerts */
-  --accent-foreground: oklch(1 0 0); /* White on red */
-  --destructive: oklch(0.6 0.2 0); /* Red */
+  /* Hazard Warning Design - Yellow, Black, and Red */
+  --primary: oklch(0.2 0 0); /* Black */
+  --primary-foreground: oklch(0.95 0.18 95); /* Hazard Yellow */
+  --sidebar-primary: oklch(0.2 0 0);
+  --sidebar-primary-foreground: oklch(0.95 0.18 95);
+  --chart-1: oklch(0.6 0.2 20); /* Alert Red */
+  --chart-2: oklch(0.2 0 0); /* Black */
+  --chart-3: oklch(0.95 0.18 95); /* Hazard Yellow */
+  --chart-4: oklch(0.4 0 0); /* Dark Gray */
+  --chart-5: oklch(0.8 0.1 95); /* Darker Yellow */
+  --radius: 0.25rem; /* Sharper corners for industrial look */
+  --background: oklch(0.98 0.02 95); /* Very light yellow tint */
+  --foreground: oklch(0.15 0 0); /* Almost black text */
+  --card: oklch(1 0 0); /* White cards */
+  --card-foreground: oklch(0.15 0 0); /* Black text */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.95 0.18 95); /* Hazard Yellow */
+  --secondary-foreground: oklch(0.15 0 0); /* Black text */
+  --muted: oklch(0.92 0 0); /* Light gray */
+  --muted-foreground: oklch(0.4 0 0); /* Medium gray */
+  --accent: oklch(0.6 0.2 20); /* Alert Red */
+  --accent-foreground: oklch(1 0 0); /* White */
+  --destructive: oklch(0.6 0.2 20); /* Alert Red */
   --destructive-foreground: oklch(1 0 0); /* White */
-  --border: oklch(0.92 0.01 260); /* Light gray border */
-  --input: oklch(0.96 0.005 260); /* Very light gray input */
-  --ring: oklch(0.6 0.2 0); /* Red focus ring */
-  --sidebar: oklch(0.15 0.08 260); /* Navy sidebar */
-  --sidebar-foreground: oklch(1 0 0); /* White text */
-  --sidebar-accent: oklch(0.6 0.2 0); /* Red accent */
-  --sidebar-accent-foreground: oklch(1 0 0); /* White */
-  --sidebar-border: oklch(0.25 0.08 260); /* Darker navy border */
-  --sidebar-ring: oklch(0.6 0.2 0); /* Red ring */
+  --border: oklch(0.2 0 0); /* Black borders */
+  --input: oklch(0.95 0 0);
+  --ring: oklch(0.6 0.2 20); /* Red ring */
+  --sidebar: oklch(0.95 0.18 95); /* Yellow sidebar */
+  --sidebar-foreground: oklch(0.15 0 0); /* Black text */
+  --sidebar-accent: oklch(0.2 0 0); /* Black accent */
+  --sidebar-accent-foreground: oklch(0.95 0.18 95); /* Yellow text */
+  --sidebar-border: oklch(0.2 0 0); /* Black border */
+  --sidebar-ring: oklch(0.6 0.2 20);
 }
 
 .dark {

@@ -4,10 +4,10 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 /**
- * Institutional Authority Design - Public Safety Warning Page
- * Design Philosophy: Formal, structured layout with navy and white color scheme
+ * Hazard Warning Design - Public Safety Warning Page
+ * Design Philosophy: High-contrast warning style with hazard yellow, black, and alert red
  * Typography: Serif headings (Merriweather) for authority, sans-serif body (Inter) for readability
- * Key Elements: Red accent badges, structured information cards, clear visual hierarchy
+ * Key Elements: Hazard stripes, bold borders, high-contrast alerts
  * SEO Enhancement: Structured data (JSON-LD) for NewsArticle schema
  */
 
@@ -73,17 +73,22 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Hazard Stripe Top Bar */}
+      <div className="h-4 w-full bg-[repeating-linear-gradient(45deg,var(--color-primary),var(--color-primary)_10px,var(--color-secondary)_10px,var(--color-secondary)_20px)]"></div>
+      
       {/* Critical Alert Banner */}
-      <div className="w-full bg-accent text-accent-foreground py-6 px-4 border-b-4 border-accent">
-        <div className="max-w-4xl mx-auto flex items-start gap-4">
-          <AlertTriangle className="w-8 h-8 flex-shrink-0 mt-1" />
+      <div className="w-full bg-primary text-primary-foreground py-8 px-4 border-b-8 border-accent shadow-lg">
+        <div className="max-w-4xl mx-auto flex items-start gap-6">
+          <div className="bg-accent p-3 rounded-full border-4 border-white/20 shadow-xl animate-pulse">
+            <AlertTriangle className="w-10 h-10 text-white" />
+          </div>
           <div>
-            <h1 className="text-3xl font-serif font-bold mb-2">
+            <h1 className="text-4xl font-serif font-bold mb-2 uppercase tracking-wider">
               PUBLIC SAFETY WARNING
             </h1>
-            <p className="text-lg font-semibold">
-              Immediate Alert Regarding Revaz Shmertz
+            <p className="text-xl font-bold bg-accent text-white px-4 py-1 inline-block transform -skew-x-12">
+              <span className="block transform skew-x-12">IMMEDIATE ALERT: REVAZ SHMERTZ</span>
             </p>
           </div>
         </div>
@@ -93,17 +98,23 @@ export default function Home() {
       <div className="max-w-4xl mx-auto px-4 py-12">
         {/* Profile Section */}
         <section className="mb-12">
-          <h2 className="text-3xl font-serif font-bold mb-6 text-primary">
-            Individual Profile
-          </h2>
-          <Card className="border-2 border-primary bg-card p-8">
+          <div className="flex items-center gap-3 mb-6 border-b-4 border-primary pb-2">
+            <AlertCircle className="w-8 h-8 text-accent" />
+            <h2 className="text-3xl font-serif font-bold text-primary uppercase">
+              Individual Profile
+            </h2>
+          </div>
+          <Card className="border-4 border-primary bg-card p-8 shadow-[8px_8px_0px_0px_var(--color-primary)]">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div>
-                <div className="mb-6">
+                <div className="mb-6 relative inline-block">
+                  <div className="absolute -top-3 -left-3 bg-accent text-white px-3 py-1 font-bold text-sm uppercase transform -rotate-6 border-2 border-white shadow-md z-10">
+                    Identify Subject
+                  </div>
                   <img 
                     src="/revaz-shmertz.jpg" 
                     alt="Revaz Shmertz" 
-                    className="w-full max-w-[250px] rounded-lg border-2 border-primary shadow-md object-cover"
+                    className="w-full max-w-[250px] border-4 border-primary shadow-xl object-cover grayscale hover:grayscale-0 transition-all duration-300"
                   />
                 </div>
                 <h3 className="text-xl font-serif font-bold mb-4 text-primary">
@@ -171,14 +182,20 @@ export default function Home() {
 
         {/* Critical Warning Section */}
         <section className="mb-12">
-          <h2 className="text-3xl font-serif font-bold mb-6 text-primary">
-            Critical Safety Concern
-          </h2>
-          <Card className="border-l-4 border-accent bg-gradient-to-r from-accent/5 to-transparent p-8">
-            <div className="flex gap-4">
-              <AlertCircle className="w-6 h-6 text-accent flex-shrink-0 mt-1" />
+          <div className="flex items-center gap-3 mb-6 border-b-4 border-accent pb-2">
+            <AlertTriangle className="w-8 h-8 text-accent" />
+            <h2 className="text-3xl font-serif font-bold text-accent uppercase">
+              Critical Safety Concern
+            </h2>
+          </div>
+          <Card className="border-4 border-accent bg-accent/5 p-8 shadow-[8px_8px_0px_0px_var(--color-accent)] relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,rgba(220,38,38,0.1)_10px,rgba(220,38,38,0.1)_20px)] pointer-events-none"></div>
+            <div className="flex gap-6 relative z-10">
+              <div className="bg-accent p-3 h-fit rounded-full border-2 border-accent-foreground/20">
+                <AlertCircle className="w-8 h-8 text-white" />
+              </div>
               <div>
-                <h3 className="text-xl font-serif font-bold mb-3 text-primary">
+                <h3 className="text-2xl font-serif font-bold mb-3 text-accent uppercase tracking-wide">
                   Suspicious Death of Key Witness
                 </h3>
                 <p className="text-foreground mb-4 leading-relaxed">
@@ -220,46 +237,52 @@ export default function Home() {
 
         {/* Associated Companies Section */}
         <section className="mb-12">
-          <h2 className="text-3xl font-serif font-bold mb-6 text-primary">
-            Associated Companies & Entities
-          </h2>
-          <Card className="border border-border p-8">
-            <p className="text-foreground mb-6">
-              The following entities have been identified as being associated with Revaz Shmertz through direct ownership, management roles, or investment activities. Public caution is advised when dealing with these organizations.
-            </p>
+          <div className="flex items-center gap-3 mb-6 border-b-4 border-primary pb-2">
+            <FileText className="w-8 h-8 text-primary" />
+            <h2 className="text-3xl font-serif font-bold text-primary uppercase">
+              Associated Companies & Entities
+            </h2>
+          </div>
+          <Card className="border-4 border-primary bg-card p-8 shadow-[8px_8px_0px_0px_var(--color-primary)]">
+            <div className="bg-secondary/50 border-l-4 border-primary p-4 mb-8">
+              <p className="text-foreground font-medium">
+                <span className="font-bold uppercase mr-2">Caution:</span> The following entities have been identified as being associated with Revaz Shmertz through direct ownership, management roles, or investment activities.
+              </p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <div className="p-4 bg-secondary rounded-lg border border-border">
-                  <h3 className="font-bold text-lg text-primary mb-2">Beyond Research Labs, LLC</h3>
-                  <p className="text-sm text-muted-foreground">Named defendant in legal proceedings involving Revaz Shmertz.</p>
+                <div className="p-5 bg-secondary border-2 border-primary hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 shadow-sm">
+                  <h3 className="font-bold text-lg text-primary mb-2 uppercase border-b-2 border-primary/20 pb-1">Beyond Research Labs, LLC</h3>
+                  <p className="text-sm font-medium">Named defendant in legal proceedings involving Revaz Shmertz.</p>
                 </div>
-                <div className="p-4 bg-secondary rounded-lg border border-border">
-                  <h3 className="font-bold text-lg text-primary mb-2">BR Capital</h3>
-                  <p className="text-sm text-muted-foreground">Venture fund co-founded by Shmertz, focusing on blockchain, crypto, and Web3 initiatives.</p>
+                <div className="p-5 bg-secondary border-2 border-primary hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 shadow-sm">
+                  <h3 className="font-bold text-lg text-primary mb-2 uppercase border-b-2 border-primary/20 pb-1">BR Capital</h3>
+                  <p className="text-sm font-medium">Venture fund co-founded by Shmertz, focusing on blockchain, crypto, and Web3 initiatives.</p>
                 </div>
-                <div className="p-4 bg-secondary rounded-lg border border-border">
-                  <h3 className="font-bold text-lg text-primary mb-2">T-Digital Ltd</h3>
-                  <p className="text-sm text-muted-foreground">UK-registered company (Company No. 13399866) where Shmertz served as Director. Focuses on digital asset investment strategies.</p>
+                <div className="p-5 bg-secondary border-2 border-primary hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 shadow-sm">
+                  <h3 className="font-bold text-lg text-primary mb-2 uppercase border-b-2 border-primary/20 pb-1">T-Digital Ltd</h3>
+                  <p className="text-sm font-medium">UK-registered company (Company No. 13399866) where Shmertz served as Director. Focuses on digital asset investment strategies.</p>
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="p-4 bg-secondary rounded-lg border border-border">
-                  <h3 className="font-bold text-lg text-primary mb-2">DOES 1-10</h3>
-                  <p className="text-sm text-muted-foreground">Unidentified entities listed in legal complaints associated with Shmertz's business network.</p>
+                <div className="p-5 bg-secondary border-2 border-primary hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 shadow-sm">
+                  <h3 className="font-bold text-lg text-primary mb-2 uppercase border-b-2 border-primary/20 pb-1">DOES 1-10</h3>
+                  <p className="text-sm font-medium">Unidentified entities listed in legal complaints associated with Shmertz's business network.</p>
                 </div>
-                <div className="p-4 bg-secondary rounded-lg border border-border">
-                  <h3 className="font-bold text-lg text-primary mb-2">Vorsma LLC</h3>
-                  <p className="text-sm text-muted-foreground">Company involved in the theft of state property charges; allegedly used to embezzle assets from the Russian Ministry of Defense.</p>
+                <div className="p-5 bg-secondary border-2 border-primary hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 shadow-sm">
+                  <h3 className="font-bold text-lg text-primary mb-2 uppercase border-b-2 border-primary/20 pb-1">Vorsma LLC</h3>
+                  <p className="text-sm font-medium">Company involved in the theft of state property charges; allegedly used to embezzle assets from the Russian Ministry of Defense.</p>
                 </div>
-                <div className="p-4 bg-secondary rounded-lg border border-border">
-                  <h3 className="font-bold text-lg text-primary mb-2">Push Protocol</h3>
-                  <p className="text-sm text-muted-foreground">Shmertz is listed as an Angel Investor for this communication protocol for Web3.</p>
+                <div className="p-5 bg-secondary border-2 border-primary hover:translate-x-1 hover:-translate-y-1 transition-transform duration-200 shadow-sm">
+                  <h3 className="font-bold text-lg text-primary mb-2 uppercase border-b-2 border-primary/20 pb-1">Push Protocol</h3>
+                  <p className="text-sm font-medium">Shmertz is listed as an Angel Investor for this communication protocol for Web3.</p>
                 </div>
               </div>
             </div>
-            <div className="mt-6 p-4 bg-accent/10 border border-accent rounded-lg">
-              <p className="text-sm font-semibold text-foreground">
-                <span className="text-accent font-bold">Note:</span> This list is not exhaustive. Revaz Shmertz may operate through other shell companies or new entities not yet identified in public records.
+            <div className="mt-6 p-4 bg-accent text-white border-4 border-double border-white/50 shadow-lg">
+              <p className="text-sm font-bold flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5" />
+                NOTE: This list is not exhaustive. Revaz Shmertz may operate through other shell companies or new entities not yet identified in public records.
               </p>
             </div>
           </Card>
