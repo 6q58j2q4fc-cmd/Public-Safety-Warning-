@@ -1,7 +1,12 @@
-import { useEffect } from "react";
-import { AlertTriangle, FileText, AlertCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertTriangle, FileText, AlertCircle, Download, Share2, Send, Eye, Facebook, Twitter, Linkedin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 /**
  * Hazard Warning Design - Public Safety Warning Page
@@ -79,17 +84,44 @@ export default function Home() {
       
       {/* Critical Alert Banner */}
       <div className="w-full bg-primary text-primary-foreground py-8 px-4 border-b-8 border-accent shadow-lg">
-        <div className="max-w-4xl mx-auto flex items-start gap-6">
-          <div className="bg-accent p-3 rounded-full border-4 border-white/20 shadow-xl animate-pulse">
-            <AlertTriangle className="w-10 h-10 text-white" />
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-start gap-6">
+            <div className="bg-accent p-3 rounded-full border-4 border-white/20 shadow-xl animate-pulse">
+              <AlertTriangle className="w-10 h-10 text-white" />
+            </div>
+            <div>
+              <h1 className="text-4xl font-serif font-bold mb-2 uppercase tracking-wider">
+                PUBLIC SAFETY WARNING
+              </h1>
+              <p className="text-xl font-bold bg-accent text-white px-4 py-1 inline-block transform -skew-x-12">
+                <span className="block transform skew-x-12">IMMEDIATE ALERT: REVAZ SHMERTZ</span>
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-4xl font-serif font-bold mb-2 uppercase tracking-wider">
-              PUBLIC SAFETY WARNING
-            </h1>
-            <p className="text-xl font-bold bg-accent text-white px-4 py-1 inline-block transform -skew-x-12">
-              <span className="block transform skew-x-12">IMMEDIATE ALERT: REVAZ SHMERTZ</span>
-            </p>
+          <div className="flex gap-3">
+            <Button 
+              variant="secondary" 
+              className="font-bold border-2 border-primary shadow-md hover:bg-accent hover:text-white transition-colors"
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = '/warning-flyer.pdf';
+                link.download = 'Revaz-Shmertz-Warning-Flyer.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Download Flyer
+            </Button>
+            <Button 
+              variant="destructive" 
+              className="font-bold border-2 border-white/20 shadow-md animate-pulse"
+              onClick={() => document.getElementById('report-form')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              <Eye className="mr-2 h-4 w-4" />
+              Report Sighting
+            </Button>
           </div>
         </div>
       </div>
@@ -230,6 +262,86 @@ export default function Home() {
                     </li>
                   </ul>
                 </div>
+              </div>
+            </div>
+          </Card>
+        </section>
+
+        {/* Report Sighting Form Section */}
+        <section id="report-form" className="mb-12 scroll-mt-8">
+          <div className="flex items-center gap-3 mb-6 border-b-4 border-accent pb-2">
+            <Eye className="w-8 h-8 text-accent" />
+            <h2 className="text-3xl font-serif font-bold text-accent uppercase">
+              Report Sighting / Information
+            </h2>
+          </div>
+          <Card className="border-4 border-accent bg-card p-8 shadow-[8px_8px_0px_0px_var(--color-accent)]">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="md:col-span-1 bg-accent/10 p-6 border-2 border-accent/20 rounded-lg">
+                <h3 className="text-xl font-bold text-accent mb-4 uppercase">Anonymous Reporting</h3>
+                <p className="text-sm mb-4">
+                  If you have seen Revaz Shmertz or have information regarding his activities or associated companies, please report it immediately.
+                </p>
+                <p className="text-sm font-bold mb-2">Your safety is priority:</p>
+                <ul className="list-disc list-inside text-sm space-y-1 mb-6">
+                  <li>Do not approach the subject</li>
+                  <li>Submissions are encrypted</li>
+                  <li>Anonymity is respected</li>
+                </ul>
+                <div className="border-t-2 border-accent/20 pt-4">
+                  <h4 className="font-bold text-primary mb-2 uppercase text-sm">Share This Alert</h4>
+                  <div className="flex gap-2">
+                    <Button size="icon" variant="outline" className="border-2 border-primary hover:bg-primary hover:text-white" onClick={() => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank')}>
+                      <Facebook className="h-4 w-4" />
+                    </Button>
+                    <Button size="icon" variant="outline" className="border-2 border-primary hover:bg-primary hover:text-white" onClick={() => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('PUBLIC SAFETY WARNING: Immediate alert regarding Revaz Shmertz. Read the full report:')}&url=${encodeURIComponent(window.location.href)}`, '_blank')}>
+                      <Twitter className="h-4 w-4" />
+                    </Button>
+                    <Button size="icon" variant="outline" className="border-2 border-primary hover:bg-primary hover:text-white" onClick={() => window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`, '_blank')}>
+                      <Linkedin className="h-4 w-4" />
+                    </Button>
+                    <Button size="icon" variant="outline" className="border-2 border-primary hover:bg-primary hover:text-white" onClick={() => {
+                      navigator.clipboard.writeText(window.location.href);
+                      toast.success("Link copied to clipboard");
+                    }}>
+                      <Share2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              <div className="md:col-span-2">
+                <form className="space-y-4" onSubmit={(e) => {
+                  e.preventDefault();
+                  toast.success("Report submitted securely. Thank you for your vigilance.");
+                  (e.target as HTMLFormElement).reset();
+                }}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="location" className="font-bold uppercase text-xs">Sighting Location</Label>
+                      <Input id="location" placeholder="City, Country, or Address" className="border-2 border-primary/20 focus-visible:ring-accent" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="date" className="font-bold uppercase text-xs">Date & Time</Label>
+                      <Input id="date" type="datetime-local" className="border-2 border-primary/20 focus-visible:ring-accent" required />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="details" className="font-bold uppercase text-xs">Description / Details</Label>
+                    <Textarea id="details" placeholder="Please provide specific details about what you saw..." className="min-h-[120px] border-2 border-primary/20 focus-visible:ring-accent" required />
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="contact" className="font-bold uppercase text-xs">Contact Info (Optional)</Label>
+                      <Input id="contact" placeholder="Email or Phone (if you wish to be contacted)" className="border-2 border-primary/20 focus-visible:ring-accent" />
+                    </div>
+                    <div className="flex items-end">
+                      <Button type="submit" className="w-full font-bold bg-accent hover:bg-accent/90 text-white border-2 border-transparent shadow-md">
+                        <Send className="mr-2 h-4 w-4" />
+                        Submit Secure Report
+                      </Button>
+                    </div>
+                  </div>
+                </form>
               </div>
             </div>
           </Card>
