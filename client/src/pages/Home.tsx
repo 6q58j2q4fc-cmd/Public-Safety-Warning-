@@ -99,6 +99,13 @@ export default function Home() {
           <Card className="border-2 border-primary bg-card p-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div>
+                <div className="mb-6">
+                  <img 
+                    src="/revaz-shmertz.jpg" 
+                    alt="Revaz Shmertz" 
+                    className="w-full max-w-[250px] rounded-lg border-2 border-primary shadow-md object-cover"
+                  />
+                </div>
                 <h3 className="text-xl font-serif font-bold mb-4 text-primary">
                   Personal Information
                 </h3>
@@ -207,6 +214,53 @@ export default function Home() {
                   </ul>
                 </div>
               </div>
+            </div>
+          </Card>
+        </section>
+
+        {/* Associated Companies Section */}
+        <section className="mb-12">
+          <h2 className="text-3xl font-serif font-bold mb-6 text-primary">
+            Associated Companies & Entities
+          </h2>
+          <Card className="border border-border p-8">
+            <p className="text-foreground mb-6">
+              The following entities have been identified as being associated with Revaz Shmertz through direct ownership, management roles, or investment activities. Public caution is advised when dealing with these organizations.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <div className="p-4 bg-secondary rounded-lg border border-border">
+                  <h3 className="font-bold text-lg text-primary mb-2">Beyond Research Labs, LLC</h3>
+                  <p className="text-sm text-muted-foreground">Named defendant in legal proceedings involving Revaz Shmertz.</p>
+                </div>
+                <div className="p-4 bg-secondary rounded-lg border border-border">
+                  <h3 className="font-bold text-lg text-primary mb-2">BR Capital</h3>
+                  <p className="text-sm text-muted-foreground">Venture fund co-founded by Shmertz, focusing on blockchain, crypto, and Web3 initiatives.</p>
+                </div>
+                <div className="p-4 bg-secondary rounded-lg border border-border">
+                  <h3 className="font-bold text-lg text-primary mb-2">T-Digital Ltd</h3>
+                  <p className="text-sm text-muted-foreground">UK-registered company (Company No. 13399866) where Shmertz served as Director. Focuses on digital asset investment strategies.</p>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="p-4 bg-secondary rounded-lg border border-border">
+                  <h3 className="font-bold text-lg text-primary mb-2">DOES 1-10</h3>
+                  <p className="text-sm text-muted-foreground">Unidentified entities listed in legal complaints associated with Shmertz's business network.</p>
+                </div>
+                <div className="p-4 bg-secondary rounded-lg border border-border">
+                  <h3 className="font-bold text-lg text-primary mb-2">Vorsma LLC</h3>
+                  <p className="text-sm text-muted-foreground">Company involved in the theft of state property charges; allegedly used to embezzle assets from the Russian Ministry of Defense.</p>
+                </div>
+                <div className="p-4 bg-secondary rounded-lg border border-border">
+                  <h3 className="font-bold text-lg text-primary mb-2">Push Protocol</h3>
+                  <p className="text-sm text-muted-foreground">Shmertz is listed as an Angel Investor for this communication protocol for Web3.</p>
+                </div>
+              </div>
+            </div>
+            <div className="mt-6 p-4 bg-accent/10 border border-accent rounded-lg">
+              <p className="text-sm font-semibold text-foreground">
+                <span className="text-accent font-bold">Note:</span> This list is not exhaustive. Revaz Shmertz may operate through other shell companies or new entities not yet identified in public records.
+              </p>
             </div>
           </Card>
         </section>
