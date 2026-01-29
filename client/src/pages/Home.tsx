@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import { AlertTriangle, FileText, AlertCircle, Download, Share2, Send, Eye, Facebook, Twitter, Linkedin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +19,13 @@ import { toast } from "sonner";
  */
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+  
+  // tRPC mutation for submitting sighting reports
+  const submitReport = trpc.sightings.submit.useMutation();
+
   useEffect(() => {
     // Add breadcrumb schema for improved navigation clarity in search results
     const breadcrumbSchema = {
@@ -310,29 +319,46 @@ export default function Home() {
                 </div>
               </div>
               <div className="md:col-span-2">
-                <form className="space-y-4" onSubmit={(e) => {
+                <form className="space-y-4" onSubmit={async (e) => {
                   e.preventDefault();
-                  toast.success("Report submitted securely. Thank you for your vigilance.");
-                  (e.target as HTMLFormElement).reset();
+                  const formData = new FormData(e.target as HTMLFormElement);
+                  const location = formData.get("location") as string;
+                  const dateTime = formData.get("date") as string;
+                  const details = formData.get("details") as string;
+                  const contactInfo = formData.get("contact") as string;
+
+                  try {
+                    await submitReport.mutateAsync({
+                      location,
+                      dateTime,
+                      details,
+                      contactInfo: contactInfo || undefined,
+                    });
+                    toast.success("Report submitted securely. Authorities have been notified. Thank you for your vigilance.");
+                    (e.target as HTMLFormElement).reset();
+                  } catch (error) {
+                    toast.error("Failed to submit report. Please try again.");
+                    console.error("Submission error:", error);
+                  }
                 }}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="location" className="font-bold uppercase text-xs">Sighting Location</Label>
-                      <Input id="location" placeholder="City, Country, or Address" className="border-2 border-primary/20 focus-visible:ring-accent" required />
+                      <Input id="location" name="location" placeholder="City, Country, or Address" className="border-2 border-primary/20 focus-visible:ring-accent" required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="date" className="font-bold uppercase text-xs">Date & Time</Label>
-                      <Input id="date" type="datetime-local" className="border-2 border-primary/20 focus-visible:ring-accent" required />
+                      <Input id="date" name="date" type="datetime-local" className="border-2 border-primary/20 focus-visible:ring-accent" required />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="details" className="font-bold uppercase text-xs">Description / Details</Label>
-                    <Textarea id="details" placeholder="Please provide specific details about what you saw..." className="min-h-[120px] border-2 border-primary/20 focus-visible:ring-accent" required />
+                    <Textarea id="details" name="details" placeholder="Please provide specific details about what you saw..." className="min-h-[120px] border-2 border-primary/20 focus-visible:ring-accent" required />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="contact" className="font-bold uppercase text-xs">Contact Info (Optional)</Label>
-                      <Input id="contact" placeholder="Email or Phone (if you wish to be contacted)" className="border-2 border-primary/20 focus-visible:ring-accent" />
+                      <Input id="contact" name="contact" placeholder="Email or Phone (if you wish to be contacted)" className="border-2 border-primary/20 focus-visible:ring-accent" />
                     </div>
                     <div className="flex items-end">
                       <Button type="submit" className="w-full font-bold bg-accent hover:bg-accent/90 text-white border-2 border-transparent shadow-md">
