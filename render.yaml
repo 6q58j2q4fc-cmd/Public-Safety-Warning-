@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: public-safety-warning
+    env: node
+    plan: free
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_APP_ID
+        value: public-safety-warning
+      - key: VITE_OAUTH_PORTAL_URL
+        value: https://oauth.manus.im
+      - key: OAUTH_SERVER_URL
+        value: https://oauth.manus.im
+      - key: JWT_SECRET
+        generateValue: true
+    healthCheckPath: /
+    autoDeploy: true
